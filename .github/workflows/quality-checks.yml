@@ -1,0 +1,82 @@
+name: Quality Checks
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', '.github/**']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', '.github/**']
+
+# Cancel in-progress runs for the same PR/branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  quality:
+    name: Quality Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          check-latest: true
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Cache ESLint
+        uses: actions/cache@v4
+        with:
+          path: .eslintcache
+          key: eslint-${{ runner.os }}-${{ hashFiles('**/package.json', 'eslint.config.js') }}
+          restore-keys: |
+            eslint-${{ runner.os }}-
+
+      - name: Cache TypeScript
+        uses: actions/cache@v4
+        with:
+          path: |
+            .react-router
+            tsconfig.tsbuildinfo
+          key: tsc-${{ runner.os }}-${{ hashFiles('**/tsconfig.json', '**/package.json', '**/eslint.config.js') }}
+          restore-keys: |
+            tsc-${{ runner.os }}-
+
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Run tests
+        run: |
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            pnpm test:coverage
+          else
+            pnpm test:run
+          fi
+
+      - name: Upload coverage artifacts
+        uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 7
+
+      - name: Build
+        run: pnpm build

@@ -1,0 +1,1 @@
+export const ATTENTION_DURATION_MS = 3000;

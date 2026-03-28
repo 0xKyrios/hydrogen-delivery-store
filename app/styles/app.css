@@ -1,0 +1,249 @@
+/*
+* --------------------------------------------------
+* Base styles not covered by Tailwind
+* --------------------------------------------------
+*/
+img {
+  border-radius: 4px;
+}
+
+/* Ensure all buttons have pointer cursor */
+button {
+  cursor: pointer;
+}
+
+/*
+* --------------------------------------------------
+* Non anchor links
+* --------------------------------------------------
+*/
+.link:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/*
+* --------------------------------------------------
+* Reset button utility
+* --------------------------------------------------
+*/
+button.reset {
+  border: 0;
+  background: inherit;
+  font-size: inherit;
+}
+
+button.reset > * {
+  margin: 0;
+}
+
+button.reset:not(:has(> *)) {
+  height: 1.5rem;
+  line-height: 1.5rem;
+}
+
+button.reset:hover:not(:has(> *)) {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/*
+* --------------------------------------------------
+* Marketing pages - component-level resets for Tailwind control
+* Uses @layer components to allow utilities to override
+* --------------------------------------------------
+*/
+@layer components {
+  .marketing-page h1,
+  .marketing-page h2,
+  .marketing-page h3,
+  .marketing-page h4,
+  .marketing-page h5,
+  .marketing-page h6,
+  .marketing-page p {
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-text-shadow {
+    text-shadow:
+      2px 2px 4px rgba(0, 0, 0, 0.8),
+      0 0 20px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/*
+* --------------------------------------------------
+* Order Search Form - Minimal & Responsive
+* --------------------------------------------------
+*/
+.order-search-form {
+  margin-bottom: 1.5rem;
+}
+
+.order-search-fieldset {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+.order-search-legend {
+  font-weight: 600;
+  padding: 0 0.5rem;
+}
+
+.order-search-active {
+  font-weight: normal;
+  opacity: 0.7;
+  margin-left: 0.5rem;
+}
+
+.order-search-inputs {
+  display: grid;
+  gap: 1rem;
+  margin: 0.25rem 0 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .order-search-inputs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.order-search-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.order-search-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.account-logout {
+  display: inline-block;
+}
+
+/*
+ * --------------------------------------------------
+ * Hide scrollbar utility for horizontal scroll containers
+ * --------------------------------------------------
+ */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/*
+ * --------------------------------------------------
+ * React Day Picker month transition animations
+ * Needed when using DayPicker `animate` without importing react-day-picker/style.css
+ * --------------------------------------------------
+ */
+@keyframes rdp-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes rdp-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes rdp-slide-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes rdp-slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes rdp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rdp-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.rdp-weeks_before_enter {
+  animation: rdp-slide-in-left var(--rdp-animation_duration, 150ms)
+    var(--rdp-animation_timing, ease-out) both;
+}
+
+.rdp-weeks_before_exit {
+  animation: rdp-slide-out-left var(--rdp-animation_duration, 150ms)
+    var(--rdp-animation_timing, ease-out) both;
+}
+
+.rdp-weeks_after_enter {
+  animation: rdp-slide-in-right var(--rdp-animation_duration, 150ms)
+    var(--rdp-animation_timing, ease-out) both;
+}
+
+.rdp-weeks_after_exit {
+  animation: rdp-slide-out-right var(--rdp-animation_duration, 150ms)
+    var(--rdp-animation_timing, ease-out) both;
+}
+
+.rdp-caption_before_enter,
+.rdp-caption_after_enter {
+  animation: rdp-fade-in var(--rdp-animation_duration, 150ms)
+    var(--rdp-animation_timing, ease-out) both;
+}
+
+.rdp-caption_before_exit,
+.rdp-caption_after_exit {
+  animation: rdp-fade-out var(--rdp-animation_duration, 150ms)
+    var(--rdp-animation_timing, ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rdp-weeks_before_enter,
+  .rdp-weeks_before_exit,
+  .rdp-weeks_after_enter,
+  .rdp-weeks_after_exit,
+  .rdp-caption_before_enter,
+  .rdp-caption_after_enter,
+  .rdp-caption_before_exit,
+  .rdp-caption_after_exit {
+    animation: none;
+  }
+}
